@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartSeek | 数据洞察平台</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 ECharts 图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>ChartSeek</h1>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="active">首页</a>
+                <a href="#">数据看板</a>
+                <a href="#">我的收藏</a>
+            </nav>
+            <div class="user-menu">
+                <button class="btn-login"><i class="fas fa-user"></i> 登录/注册</button>
+            </div>
+        </header>
+
+        <!-- 核心内容区 -->
+        <main class="main-content">
+            <!-- 模块一：全局搜索栏 -->
+            <section class="search-bar-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="输入公司、指标或公报关键词... (例如: 3D Systems 营收)">
+                    <button class="btn-search">智能检索</button>
+                </div>
+            </section>
+
+            <div class="dashboard">
+                <!-- 模块二：智能筛选面板（左侧） -->
+                <aside class="filter-panel">
+                    <h2><i class="fas fa-filter"></i> 洞察筛选器</h2>
+                    
+                    <div class="filter-group">
+                        <label for="domain"><i class="fas fa-cube"></i> 选择领域</label>
+                        <select id="domain">
+                            <option value="am">增材制造</option>
+                            <option value="ai">人工智能</option>
+                            <option value="quantum">量子技术</option>
+                            <option value="more">更多领域...</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="region"><i class="fas fa-globe-americas"></i> 选择地区</label>
+                        <select id="region">
+                            <option value="global">全球</option>
+                            <option value="americas">AMERICAS</option>
+                            <option value="apac">APEC</option>
+                            <option value="emea">EMEA</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="metric"><i class="fas fa-chart-bar"></i> 核心指标</label>
+                        <select id="metric">
+                            <option value="index">发展指数</option>
+                            <option value="revenue">业务收入</option>
+                            <option value="employee">员工规模</option>
+                            <option value="rd">研发投入</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="generateChart" class="btn-primary">
+                            <i class="fas fa-bolt"></i> 生成洞察图表
+                        </button>
+                        <button id="resetFilters" class="btn-secondary">
+                            <i class="fas fa-redo"></i> 重置筛选
+                        </button>
+                    </div>
+
+                    <div class="recent-search">
+                        <h3><i class="fas fa-history"></i> 快速示例</h3>
+                        <p>点击快速体验预设洞察：</p>
+                        <ul>
+                            <li><a href="#" class="quick-link" data-domain="am" data-region="americas" data-metric="revenue">美洲增材制造公司营收对比</a></li>
+                            <li><a href="#" class="quick-link" data-domain="am" data-region="apac" data-metric="employee">亚太区员工规模增长</a></li>
+                            <li><a href="#" class="quick-link" data-domain="am" data-region="global" data-metric="index">全球发展指数趋势</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- 模块三：核心图表画布（右侧主区域） -->
+                <section class="chart-canvas">
+                    <div class="chart-header">
+                        <h2 id="chartTitle">全球增材制造发展指数</h2>
+                        <div class="chart-actions">
+                            <button id="toggleView"><i class="fas fa-exchange-alt"></i> 切换视图</button>
+                            <button id="downloadChart"><i class="fas fa-download"></i> 导出图表</button>
+                        </div>
+                    </div>
+                    <!-- 图表容器 -->
+                    <div id="mainChart" style="width: 100%; height: 600px;"></div>
+                    
+                    <div class="chart-footer">
+                        <p><i class="fas fa-lightbulb"></i> <strong>交互提示：</strong> 点击图例可隐藏/显示系列；点击图表数据点可下钻查看详情；使用滚轮可缩放。</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2023 ChartSeek 数据洞察平台 | 让公开数据转化为私有洞察</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
